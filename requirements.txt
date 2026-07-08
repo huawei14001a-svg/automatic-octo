@@ -1,0 +1,83 @@
+# 💸 SCAM Tip Bot
+
+Ответьте (reply) на сообщение человека и напишите `пер 0,048` — бот переведёт ему
+0,048 SCAM и пришлёт картинку: сверху крупно `0,048`, снизу
+`#SCAM отправил(а) 0,048 SCAM для @user`.
+
+> ⚠️ SCAM — внутренние очки в базе бота, а **не** криптовалюта в блокчейне.
+
+Команды: `/start`, `/balance`, `/top`, `/give 100` (в ответ, только для админа).
+
+---
+
+## Файлы (ничего лишнего, никаких конфигов сборки)
+
+```
+main.py           точка входа — бот (aiogram 3)
+db.py             база: балансы и переводы
+image_gen.py      генерация картинки (Pillow)
+assets/           шрифты DejaVu (кириллица)
+requirements.txt  зависимости
+.env.example      пример переменных
+.gitignore
+```
+
+Здесь НЕТ `Dockerfile`, `Procfile` и `railway.json` — Railway сам определит Python
+по `requirements.txt` и запустит `python main.py`. Ломаться нечему.
+
+---
+
+## 🚀 Как выложить БЕЗ ошибок (важно!)
+
+Все прошлые ошибки (`w`, пустой Procfile, `"""`) были из-за того, что файлы
+пересоздавались вручную и в них попадал лишний текст. **Не создавайте файлы
+руками и не копируйте текст в веб-редактор — загрузите файлы как есть.**
+
+### Способ А — загрузка через сайт GitHub (проще всего)
+1. Распакуйте архив `scam-tip-bot.zip` на компьютере.
+2. На GitHub создайте новый репозиторий → на его странице:
+   **Add file → Upload files**.
+3. **Перетащите туда все файлы из папки** `scam-tip-bot` (включая папку `assets`).
+   Не архив, а сами файлы. Нажмите **Commit changes**.
+
+### Способ Б — через git
+```bash
+cd scam-tip-bot
+git init
+git add .
+git commit -m "SCAM tip bot"
+git branch -M main
+git remote add origin https://github.com/ВАШ_ЛОГИН/scam-tip-bot.git
+git push -u origin main
+```
+
+---
+
+## 🚂 Railway
+
+1. **Токен:** в [@BotFather](https://t.me/BotFather) → `/newbot` → скопируйте токен.
+2. [railway.app](https://railway.app) → **New Project → Deploy from GitHub repo** →
+   выберите репозиторий. Сборка пойдёт автоматически (Nixpacks).
+3. **+ New → Database → Add PostgreSQL** — переменная `DATABASE_URL` появится сама.
+4. Сервис бота → **Variables**:
+   - `BOT_TOKEN` — токен от BotFather (обязательно)
+   - `ADMIN_IDS` — ваш Telegram id (для `/give`, необязательно)
+   - `STARTING_BALANCE` — напр. `1000` (необязательно)
+5. Если бот вдруг не стартует — сервис → **Settings → Deploy → Custom Start
+   Command** → впишите: `python main.py`
+
+В логах (**Deployments → View Logs**) должно появиться `Запускаю polling…`.
+
+> Если у вас уже есть старый сервис/репозиторий с битыми `Dockerfile`/`Procfile`/
+> `railway.json` — удалите их или создайте проект заново, иначе Railway снова
+> упадёт на старых файлах.
+
+---
+
+## Локально
+```bash
+pip install -r requirements.txt
+export BOT_TOKEN=ваш_токен      # Windows: set BOT_TOKEN=...
+python main.py
+```
+Без `DATABASE_URL` данные лягут в локальный `scam.db` (SQLite).
